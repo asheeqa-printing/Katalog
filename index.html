@@ -1,0 +1,597 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Katalog Asheeqa Printing</title>
+   <style>
+        :root { --wa: #25D366; --gold: #c5a059; --dark: #2d3436; --bg: #f9f9fb; --promo: #d63031; }
+        body { font-family: 'Segoe UI', sans-serif; background: var(--bg); margin: 0; padding-bottom: 80px; color: #333; user-select: none; }
+        
+        .header { 
+            background: linear-gradient(to bottom, #fff6df, #ffffff); 
+            padding: 30px 15px 20px 15px; 
+            text-align: center; 
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05); 
+        }
+        .logo { width: 80px; height: 80px; border-radius: 50%; border: 2px solid var(--gold); margin-bottom: 10px; object-fit: contain; background: white; padding: 8px; box-sizing: border-box; }
+        .brand-name { font-size: 28px; font-weight: 800; color: var(--dark); margin: 0; }
+        .brand-subtitle { font-size: 11px; font-weight: 700; color: #b89753; letter-spacing: 1.5px; text-transform: uppercase; margin: 4px 0 12px 0; }
+        
+        .header-badges { display: flex; justify-content: center; gap: 8px; flex-wrap: wrap; margin-bottom: 12px; }
+        .h-badge { background: rgba(197, 160, 89, 0.12); border: 1px solid rgba(197, 160, 89, 0.3); color: #8c6e31; font-size: 11px; font-weight: 600; padding: 4px 10px; border-radius: 20px; display: inline-flex; align-items: center; gap: 4px; }
+
+        .header-address { font-size: 12px; color: #666; margin-bottom: 15px; font-weight: 500; }
+
+        .header-actions { display: flex; justify-content: center; gap: 10px; margin-top: 5px; }
+        .btn-action { padding: 8px 16px; border-radius: 20px; font-size: 12px; font-weight: bold; cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; gap: 6px; box-shadow: 0 2px 5px rgba(0,0,0,0.05); transition: 0.2s; }
+        .btn-location { background: white; color: var(--dark); border: 1px solid #ddd; }
+        .btn-wa-header { background: var(--wa); color: white; border: none; }
+
+        .admin-box { background: white; padding: 20px; border-radius: 12px; max-width: 500px; margin: 20px auto; display: none; border: 2px dashed var(--gold); }
+        
+        /* Kotak Khusus Quick Input Ready */
+        .quick-ready-panel { background: #fffdf5; border: 1px solid var(--gold); padding: 15px; border-radius: 10px; margin-bottom: 20px; }
+        .quick-ready-panel h4 { margin: 0 0 8px 0; color: var(--dark); font-size: 14px; }
+        
+        input, select, textarea, button { width: 100%; padding: 12px; margin: 5px 0; border: 1px solid #ddd; border-radius: 8px; box-sizing: border-box; }
+        
+        #batch-action-bar { display: none; position: fixed; bottom: 80px; left: 50%; transform: translateX(-50%); background: var(--dark); color: white; padding: 12px 20px; border-radius: 30px; z-index: 1001; box-shadow: 0 5px 20px rgba(0,0,0,0.3); align-items: center; gap: 15px; border: 2px solid var(--gold); font-size: 13px; font-weight: bold; width: 90%; max-width: 400px; justify-content: space-between; }
+        .batch-btn { padding: 8px 12px; border-radius: 15px; border: none; font-weight: bold; cursor: pointer; font-size: 11px; }
+
+       .nav-tabs { 
+        display: flex; 
+        background: white; 
+        position: sticky; 
+        top: 0; 
+        z-index: 100; 
+        box-shadow: 0 2px 5px rgba(0,0,0,0.05); 
+        overflow-x: auto; 
+        white-space: nowrap;
+        scroll-behavior: smooth;
+        -webkit-overflow-scrolling: touch;
+        padding-left: 5px; /* Memberi jarak agar tab pertama (PROMO) tidak terlalu mepet ke kiri */
+    }
+    .nav-tabs::-webkit-scrollbar {
+        display: none; /* Menghilangkan garis scrollbar agar lebih bersih */
+    }
+    .tab { 
+        padding: 12px 14px; 
+        cursor: pointer; 
+        font-weight: bold; 
+        color: #aaa; 
+        border-bottom: 3px solid transparent; 
+        white-space: nowrap; 
+        font-size: 13px; 
+        flex-shrink: 0;
+    }
+    .tab.active { color: var(--gold); border-bottom-color: var(--gold); }
+
+        .container { display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 15px; padding: 15px; max-width: 1000px; margin: 0 auto; }
+        .card { background: white; border-radius: 15px; overflow: hidden; box-shadow: 0 4px 10px rgba(0,0,0,0.08); position: relative; display: flex; flex-direction: column; transition: transform 0.2s; }
+        .card.selected { border: 3px solid var(--gold); transform: scale(0.97); background: #fffdf5; }
+        .card img { width: 100%; height: 180px; object-fit: cover; cursor: pointer; border-bottom: 1px solid #eee; }
+        
+        .ready-badge { position: absolute; top: 10px; right: 10px; background: var(--gold); color: white; font-size: 10px; font-weight: bold; padding: 3px 8px; border-radius: 10px; box-shadow: 0 2px 4px rgba(0,0,0,0.2); display: none; }
+        .card.is-ready-card .ready-badge { display: block; }
+
+        .info { padding: 12px; text-align: center; }
+        .price-container { display: flex; flex-direction: column; align-items: center; min-height: 40px; justify-content: center; }
+        .price-old { text-decoration: line-through; color: #999; font-size: 11px; }
+        .price-new { color: var(--promo); font-weight: 800; font-size: 15px; }
+
+        #modal-detail { display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.95); z-index:1000; overflow-y: auto; }
+        .modal-content { background: white; width: 100%; max-width: 450px; margin: 0 auto; min-height: 100vh; position: relative; }
+        
+        .img-slider-box { width: 100%; height: 380px; overflow: hidden; background: #f0f0f0; display: flex; align-items: center; justify-content: center; position: relative; touch-action: pan-y; }
+        .main-view { width: 100%; height: 100%; object-fit: contain; transition: transform 0.3s ease; cursor: zoom-in; }
+
+        .slide-dots { display: flex; justify-content: center; gap: 5px; padding: 10px; background: #fff; }
+        .dot { width: 8px; height: 8px; background: #ccc; border-radius: 50%; transition: 0.3s; }
+        .dot.active { background: var(--gold); width: 20px; border-radius: 10px; }
+
+        .thumb-list { display: flex; gap: 8px; padding: 10px; overflow-x: auto; background: #eee; }
+        .thumb { width: 60px; height: 60px; object-fit: cover; border-radius: 5px; cursor: pointer; flex-shrink: 0; border: 2px solid transparent; }
+        .active-thumb { border-color: var(--gold); }
+
+        #fullscreen-view { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: black; z-index: 2000; justify-content: center; align-items: center; overflow: hidden; touch-action: none; }
+        #full-img { max-width: 100%; max-height: 100%; transition: transform 0.3s ease, opacity 0.2s ease; user-select: none; }
+        .close-full { position: absolute; top: 20px; right: 20px; color: white; font-size: 30px; font-weight: bold; cursor: pointer; z-index: 2001; background: rgba(0,0,0,0.5); width: 40px; height: 40px; border-radius: 50%; display: flex; justify-content: center; align-items: center; }
+
+        .cart-btn { position: fixed; bottom: 20px; right: 20px; background: var(--dark); color: white; padding: 15px 25px; border-radius: 50px; font-weight: bold; cursor: pointer; z-index: 999; border: 2px solid var(--gold); }
+    </style>
+</head>
+<body>
+
+    <div class="header">
+        <img src="https://drive.google.com/thumbnail?id=1F055wulsiC-LDjW_NMZ4yXsMSCDj53TW&sz=w500" class="logo" alt="Logo">
+        <h1 class="brand-name">Asheeqa Printing</h1>
+        <div class="brand-subtitle">Katalog Undangan</div>
+        
+        <div class="header-badges">
+            <span class="h-badge">⚡ Cetak Cepat</span>
+            <span class="h-badge">🎯 Hasil Presisi</span>
+            <span class="h-badge">💡 Banyak Pilihan</span>
+        </div>
+
+        <div class="header-address">📍 Jl. Borong Raya 2 - Makassar</div>
+
+        <div class="header-actions">
+            <a href="https://maps.app.goo.gl/hkTHH6mdsT14esfZ7" target="_blank" class="btn-action btn-location">📖 Lokasi Toko</a>
+            <a href="https://api.whatsapp.com/send?phone=6289699910769&text=Halo%20Asheeqa%20Printing,%20saya%20ingin%20bertanya" target="_blank" class="btn-action btn-wa-header">💬 Hubungi Kami</a>
+        </div>
+    </div>
+
+    <!-- Floating Bar untuk Pilih Banyak via Klik/Tap -->
+    <div id="batch-action-bar">
+        <span id="selected-count">0 Dipilih</span>
+        <div style="display: flex; gap: 6px;">
+            <button class="batch-btn" style="background: var(--gold); color: white;" onclick="setBatchReady(true)">📦 Set Ready</button>
+            <button class="batch-btn" style="background: #e74c3c; color: white;" onclick="setBatchReady(false)">❌ Hapus Ready</button>
+            <button class="batch-btn" style="background: #ccc; color: #333;" onclick="clearSelection()">Batal</button>
+        </div>
+    </div>
+
+    <div class="nav-tabs">
+        <div class="tab active" onclick="filter('PROMO', this)">🔥 PROMO</div>
+        <div class="tab" onclick="filter('Ready', this)">📦 Ready</div>
+        <div class="tab" onclick="filter('Normal', this)">✨ Normal</div>
+        <div class="tab" onclick="filter('Hotprint', this)">🌟 Hotprint</div>
+        <div class="tab" onclick="filter('Custom', this)">🎨 Custom</div>
+    </div>
+
+    <div id="admin-box" class="admin-box">
+        
+        <!-- FITUR BARU: Input Cepat Nama/Kode Undangan -->
+        <div class="quick-ready-panel">
+            <h4>⚡ Ketik Nama/Kode Undangan Ready</h4>
+            <p style="font-size:11px; color:#666; margin:0 0 8px;">Pisahkan dengan koma jika banyak, contoh: <b>CG04, CG05, SC12</b></p>
+            <input type="text" id="quickReadyInput" placeholder="Ketik nama undangan..." style="background: white; margin-bottom: 8px;">
+            <div style="display: flex; gap: 6px;">
+                <button onclick="processQuickReady(true)" style="background: var(--gold); color: white; font-weight: bold; font-size: 12px; padding: 10px;">✅ Jadikan Ready</button>
+                <button onclick="processQuickReady(false)" style="background: #e74c3c; color: white; font-weight: bold; font-size: 12px; padding: 10px;">❌ Batalkan Ready</button>
+            </div>
+        </div>
+
+        <hr style="border: 0; border-top: 1px solid #eee; margin: 15px 0;">
+
+        <h3 id="adm-title" style="margin-top:0;">Tambah Produk Baru</h3>
+        <input type="hidden" id="edit-id">
+        <input type="hidden" id="o1"><input type="hidden" id="o2"><input type="hidden" id="o3"><input type="hidden" id="o4"><input type="hidden" id="o5">
+        <input type="text" id="nama" placeholder="Nama Produk">
+        
+        <select id="kelompok">
+            <option value="Normal">Normal</option>
+            <option value="Hotprint">Hotprint</option>
+            <option value="Custom">Custom</option>
+        </select>
+
+        <div style="background: #f8f9fa; padding: 10px; border-radius: 8px; margin: 8px 0; border: 1px solid #ddd; display: flex; align-items: center; gap: 8px;">
+            <input type="checkbox" id="isReady" style="width: 20px; height: 20px; margin: 0; cursor: pointer;">
+            <label for="isReady" style="font-size: 13px; font-weight: bold; color: var(--dark); cursor: pointer; margin: 0;">📦 Tandai sebagai Produk Ready</label>
+        </div>
+
+        <input type="text" id="jenis" placeholder="Jenis (Softcover/Hardcover)">
+        <input type="number" id="hargaA" placeholder="Harga Asli">
+        <input type="number" id="hargaP" placeholder="Harga Promo">
+        <textarea id="desk" placeholder="Deskripsi..."></textarea>
+        
+        <p style="font-size:11px; color:var(--promo); margin:10px 0 0;">*Upload file gambar sekaligus (Maks 5 gambar)</p>
+        <input type="file" id="multiFiles" accept="image/*" multiple max="5">
+        <div id="preview-box" style="display: flex; gap: 5px; margin-top: 5px; overflow-x: auto;"></div>
+
+        <button onclick="simpan()" id="btnSave" style="background:var(--dark); color:white; font-weight:bold; margin-top:10px;">SIMPAN</button>
+        <button onclick="hapusProduk()" id="btnDel" style="background:red; color:white; display:none;">HAPUS</button>
+        <button onclick="location.reload()" style="background:#eee;">BATAL</button>
+    </div>
+
+    <div class="container" id="container">Memuat data...</div>
+
+    <div id="modal-detail">
+        <div class="modal-content">
+            <button onclick="tutup()" style="width:100%; padding:15px; border:none; background:#333; color:white; font-weight:bold;">← KEMBALI</button>
+            <div class="img-slider-box" id="slider-area">
+                <img id="v-img" class="main-view">
+            </div>
+            <div class="slide-dots" id="v-dots"></div>
+            <div class="thumb-list" id="v-thumbs"></div>
+            <div style="padding:20px;">
+                <h2 id="v-nama" style="margin:0"></h2>
+                <p id="v-jenis" style="color:var(--gold); font-weight:bold; margin:5px 0;"></p>
+                <div id="v-desk" style="color:#555; font-size:14px; line-height:1.6; white-space: pre-wrap;"></div>
+                <button onclick="tambahKeKeranjang()" style="background:var(--wa); color:white; padding:18px; border:none; border-radius:12px; width:100%; font-weight:bold; margin-top:20px;">🛒 TAMBAH KE PESANAN</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="fullscreen-view" ontouchstart="startFullTouch(event)" ontouchend="endFullTouch(event)">
+        <span class="close-full" onclick="tutupFull()">×</span>
+        <img id="full-img" ontouchstart="startZoom(event)" ontouchmove="doZoom(event)">
+    </div>
+
+    <div class="cart-btn" onclick="orderWA()">🛒 Pesanan (<span id="c-count">0</span>)</div>
+
+    <script>
+        const scriptURL = 'https://script.google.com/macros/s/AKfycbyxcNyq4dUZEXMXROj6Jq0ijzLlQv1SQUrN5pR931IQXj-A_Tn123tCDXSpGrMfHWSOvg/exec'; 
+        let db = [], cart = [], activeProd = [], photos = [], currentIdx = 0;
+        let selectedIds = [];
+        let touchTimer = null;
+        let touchX = 0, fullTouchX = 0, initialDist = -1;
+
+        const isAdmin = new URLSearchParams(window.location.search).get('mode') === 'admin';
+        if (isAdmin) document.getElementById('admin-box').style.display = 'block';
+
+        const fixUrl = (u) => (u && u.length > 20) ? `https://drive.google.com/thumbnail?id=${u.includes('id=') ? u.split('id=')[1].split('&')[0] : u.split('/d/')[1]?.split('/')[0]}&sz=w1000` : "";
+
+        async function muat() {
+            const r = await fetch(scriptURL);
+            db = await r.json();
+            filter('PROMO', document.querySelector('.tab'));
+        }
+
+        let currentCategory = 'PROMO';
+        function filter(kat, el) {
+            currentCategory = kat;
+            document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+            if(el) el.classList.add('active');
+            const cont = document.getElementById('container');
+            cont.innerHTML = '';
+            
+            let items = [];
+            if (kat === 'PROMO') {
+                items = db.filter(i => parseFloat(i.hargaPromo) > 0);
+            } else if (kat === 'Ready') {
+                items = db.filter(i => (i.deskripsi && i.deskripsi.includes('[STATUS_READY]')) || (i.jenis && i.jenis.includes('[STATUS_READY]')));
+            } else {
+                items = db.filter(i => i.kelompok === kat);
+            }
+
+            if(items.length === 0) {
+                cont.innerHTML = `<div style="grid-column: 1/-1; text-align:center; padding: 40px; color:#888;">Tidak ada produk untuk kategori ini.</div>`;
+                return;
+            }
+
+            items.forEach(i => {
+                let isReady = (i.deskripsi && i.deskripsi.includes('[STATUS_READY]')) || (i.jenis && i.jenis.includes('[STATUS_READY]'));
+                let isSelected = selectedIds.includes(i.id);
+                let harga = parseFloat(i.hargaPromo) > 0 ? `<div class="price-container"><span class="price-old">Rp ${parseInt(i.hargaAsli).toLocaleString('id-ID')}</span><span class="price-new">Rp ${parseInt(i.hargaPromo).toLocaleString('id-ID')}</span></div>` : `<div class="price-container"><span class="price-new">Rp ${parseInt(i.hargaAsli).toLocaleString('id-ID')}</span></div>`;
+                
+                let card = document.createElement('div');
+                card.className = `card ${isReady ? 'is-ready-card' : ''} ${isSelected ? 'selected' : ''}`;
+                card.innerHTML = `
+                    <span class="ready-badge">READY</span>
+                    <img src="${fixUrl(i.url)}" data-id="${i.id}">
+                    <div class="info">
+                        <b style="font-size:13px;">${i.nama}</b>
+                        ${harga}
+                        ${isAdmin ? `<button onclick="isiEdit('${i.id}')" style="background:var(--gold); color:white; border:none; padding:6px; margin-top:5px; border-radius:5px; width:100%;">EDIT</button>` : ''}
+                    </div>
+                `;
+
+                const imgEl = card.querySelector('img');
+                imgEl.onclick = (e) => {
+                    if (isAdmin && (selectedIds.length > 0 || e.ctrlKey || e.metaKey)) {
+                        toggleSelect(i.id, card);
+                    } else {
+                        buka(i.id);
+                    }
+                };
+
+                if(isAdmin) {
+                    card.oncontextmenu = (e) => { e.preventDefault(); toggleSelect(i.id, card); };
+                    card.ontouchstart = () => { touchTimer = setTimeout(() => toggleSelect(i.id, card), 600); };
+                    card.ontouchend = () => clearTimeout(touchTimer);
+                }
+
+                cont.appendChild(card);
+            });
+        }
+
+        function toggleSelect(id, card) {
+            if (selectedIds.includes(id)) {
+                selectedIds = selectedIds.filter(item => item !== id);
+                card.classList.remove('selected');
+            } else {
+                selectedIds.push(id);
+                card.classList.add('selected');
+            }
+            
+            const bar = document.getElementById('batch-action-bar');
+            if (selectedIds.length > 0) {
+                bar.style.display = 'flex';
+                document.getElementById('selected-count').innerText = `${selectedIds.length} Dipilih`;
+            } else {
+                bar.style.display = 'none';
+            }
+        }
+
+        function clearSelection() {
+            selectedIds = [];
+            document.getElementById('batch-action-bar').style.display = 'none';
+            filter(currentCategory, document.querySelector('.tab.active'));
+        }
+
+        // Fungsi Proses Cepat via Teks Koma (Contoh: CG04, CG05)
+        async function processQuickReady(statusReady) {
+            const rawText = document.getElementById('quickReadyInput').value.trim();
+            if (!rawText) {
+                alert("Silakan ketik nama/kode undangan terlebih dahulu!");
+                return;
+            }
+
+            // Pecah teks berdasarkan koma, lalu bersihkan spasi
+            const searchNames = rawText.split(',').map(n => n.trim().toLowerCase());
+            
+            // Cari produk di dalam database yang namanya cocok (mengandung teks tersebut)
+            const matchedProducts = db.filter(prod => {
+                const pName = prod.nama.toLowerCase();
+                return searchNames.some(s => pName.includes(s));
+            });
+
+            if (matchedProducts.length === 0) {
+                alert("Tidak ada produk yang cocok dengan nama/kode tersebut.");
+                return;
+            }
+
+            if (!confirm(`Ditemukan ${matchedProducts.length} produk yang cocok. Ubah status Ready?`)) return;
+
+            // Tampilkan status proses di panel
+            const panel = document.querySelector('.quick-ready-panel');
+            panel.innerHTML = "<h4 style='text-align:center; color:var(--gold); margin:10px 0;'>⏳ Menyimpan perubahan...</h4>";
+
+            for (let prod of matchedProducts) {
+                let deskVal = prod.deskripsi || "";
+                let hasReady = deskVal.includes('[STATUS_READY]');
+
+                if (statusReady && !hasReady) {
+                    deskVal = '[STATUS_READY] ' + deskVal;
+                } else if (!statusReady && hasReady) {
+                    deskVal = deskVal.replace('[STATUS_READY]', '').trim();
+                } else {
+                    continue;
+                }
+
+                const p = new URLSearchParams();
+                p.append('action', 'update');
+                p.append('rowId', prod.id);
+                p.append('nama', prod.nama);
+                p.append('kelompok', prod.kelompok || 'Normal');
+                p.append('jenis', prod.jenis || '');
+                p.append('hargaAsli', prod.hargaAsli || 0);
+                p.append('hargaPromo', prod.hargaPromo || 0);
+                p.append('deskripsi', deskVal);
+
+                p.append('old1', prod.url || '');
+                p.append('old2', prod.url2 || '');
+                p.append('old3', prod.url3 || '');
+                p.append('old4', prod.url4 || '');
+                p.append('old5', prod.url5 || '');
+
+                await fetch(scriptURL, { method: 'POST', body: p });
+            }
+
+            location.reload();
+        }
+
+        async function setBatchReady(statusReady) {
+            if (selectedIds.length === 0) return;
+            if (!confirm(`Ubah status Ready untuk ${selectedIds.length} produk terpilih?`)) return;
+
+            const bar = document.getElementById('batch-action-bar');
+            bar.innerHTML = "<span style='margin:auto;'>⏳ Memproses...</span>";
+
+            for (let id of selectedIds) {
+                let prod = db.find(x => x.id == id);
+                if (!prod) continue;
+
+                let deskVal = prod.deskripsi || "";
+                let hasReady = deskVal.includes('[STATUS_READY]');
+
+                if (statusReady && !hasReady) {
+                    deskVal = '[STATUS_READY] ' + deskVal;
+                } else if (!statusReady && hasReady) {
+                    deskVal = deskVal.replace('[STATUS_READY]', '').trim();
+                } else {
+                    continue;
+                }
+
+                const p = new URLSearchParams();
+                p.append('action', 'update');
+                p.append('rowId', prod.id);
+                p.append('nama', prod.nama);
+                p.append('kelompok', prod.kelompok || 'Normal');
+                p.append('jenis', prod.jenis || '');
+                p.append('hargaAsli', prod.hargaAsli || 0);
+                p.append('hargaPromo', prod.hargaPromo || 0);
+                p.append('deskripsi', deskVal);
+
+                p.append('old1', prod.url || '');
+                p.append('old2', prod.url2 || '');
+                p.append('old3', prod.url3 || '');
+                p.append('old4', prod.url4 || '');
+                p.append('old5', prod.url5 || '');
+
+                await fetch(scriptURL, { method: 'POST', body: p });
+            }
+
+            location.reload();
+        }
+
+        function buka(id) {
+            activeProd = db.find(i => i.id == id);
+            photos = [activeProd.url, activeProd.url2, activeProd.url3, activeProd.url4, activeProd.url5].filter(u => u && u.length > 20);
+            currentIdx = 0;
+            updateSlider();
+            document.getElementById('v-nama').innerText = activeProd.nama;
+            document.getElementById('v-jenis').innerText = (activeProd.jenis || '').replace('[STATUS_READY]', '').trim();
+            document.getElementById('v-desk').innerText = (activeProd.deskripsi || '').replace('[STATUS_READY]', '').trim() || "Detail produk Asheeqa Printing.";
+            document.getElementById('modal-detail').style.display = 'block';
+            history.pushState({modal:true}, '', '#detail');
+        }
+
+        function updateSlider() {
+            const img = document.getElementById('v-img');
+            const currentUrl = fixUrl(photos[currentIdx]);
+            img.src = currentUrl;
+            img.onclick = () => bukaFull(currentUrl);
+
+            document.getElementById('v-dots').innerHTML = photos.map((_, i) => `<div class="dot ${i === currentIdx ? 'active' : ''}"></div>`).join('');
+            const thumbs = document.getElementById('v-thumbs');
+            thumbs.innerHTML = '';
+            photos.forEach((u, i) => {
+                let t = document.createElement('img'); t.src = fixUrl(u); t.className = 'thumb' + (i === currentIdx ? ' active-thumb' : '');
+                t.onclick = () => { currentIdx = i; updateSlider(); };
+                thumbs.appendChild(t);
+            });
+        }
+
+        const slider = document.getElementById('slider-area');
+        slider.ontouchstart = e => touchX = e.touches[0].clientX;
+        slider.ontouchend = e => {
+            let diff = touchX - e.changedTouches[0].clientX;
+            if(Math.abs(diff) > 50) {
+                if(diff > 0 && currentIdx < photos.length-1) currentIdx++;
+                else if(diff < 0 && currentIdx > 0) currentIdx--;
+                updateSlider();
+            }
+        };
+
+        function bukaFull(url) {
+            updateFullImage();
+            document.getElementById('fullscreen-view').style.display = 'flex';
+            document.body.style.overflow = 'hidden';
+        }
+
+        function updateFullImage() {
+            const fullImg = document.getElementById('full-img');
+            fullImg.style.opacity = '0';
+            setTimeout(() => {
+                fullImg.src = fixUrl(photos[currentIdx]);
+                fullImg.style.transform = "scale(1)";
+                fullImg.style.opacity = '1';
+            }, 150);
+        }
+
+        function startFullTouch(e) { if(e.touches.length === 1) fullTouchX = e.touches[0].clientX; }
+        function endFullTouch(e) {
+            if(e.changedTouches.length === 1) {
+                let diff = fullTouchX - e.changedTouches[0].clientX;
+                if(Math.abs(diff) > 70) {
+                    if(diff > 0 && currentIdx < photos.length-1) currentIdx++;
+                    else if(diff < 0 && currentIdx > 0) currentIdx--;
+                    updateSlider(); updateFullImage();
+                }
+            }
+        }
+
+        function startZoom(e) { if(e.touches.length === 2) initialDist = Math.hypot(e.touches[0].pageX - e.touches[1].pageX, e.touches[0].pageY - e.touches[1].pageY); }
+        function doZoom(e) {
+            if(e.touches.length === 2 && initialDist > 0) {
+                let dist = Math.hypot(e.touches[0].pageX - e.touches[1].pageX, e.touches[0].pageY - e.touches[1].pageY);
+                let scale = Math.min(Math.max(dist / initialDist, 1), 3);
+                document.getElementById('full-img').style.transform = `scale(${scale})`;
+            }
+        }
+
+        function tutupFull() { document.getElementById('fullscreen-view').style.display = 'none'; document.body.style.overflow = 'auto'; }
+        function tutup() { if(window.location.hash === '#detail') history.back(); document.getElementById('modal-detail').style.display = 'none'; }
+        window.onpopstate = () => { tutup(); tutupFull(); };
+
+        function tambahKeKeranjang() { cart.push(activeProd.nama); document.getElementById('c-count').innerText = cart.length; alert("Ditambahkan!"); tutup(); }
+        function orderWA() { window.open(`https://api.whatsapp.com/send?phone=6289699910769&text=Halo Asheeqa Printing, saya mau pesan:%0A${cart.join('%0A')}`); }
+
+        function isiEdit(id) {
+            const i = db.find(x => x.id == id);
+            document.getElementById('edit-id').value = i.id;
+            document.getElementById('nama').value = i.nama;
+            document.getElementById('kelompok').value = i.kelompok || 'Normal';
+            
+            const isReadyChecked = (i.deskripsi && i.deskripsi.includes('[STATUS_READY]')) || (i.jenis && i.jenis.includes('[STATUS_READY]'));
+            document.getElementById('isReady').checked = isReadyChecked;
+            
+            document.getElementById('jenis').value = (i.jenis || '').replace('[STATUS_READY]', '').trim();
+            document.getElementById('hargaA').value = i.hargaAsli;
+            document.getElementById('hargaP').value = i.hargaPromo;
+            document.getElementById('desk').value = (i.deskripsi || '').replace('[STATUS_READY]', '').trim();
+            
+            document.getElementById('o1').value = i.url || ""; document.getElementById('o2').value = i.url2 || "";
+            document.getElementById('o3').value = i.url3 || ""; document.getElementById('o4').value = i.url4 || "";
+            document.getElementById('o5').value = i.url5 || "";
+            document.getElementById('btnDel').style.display = 'block';
+            document.getElementById('btnSave').innerText = "UPDATE DATA";
+            window.scrollTo({top: 0, behavior: 'smooth'});
+        }
+
+        document.getElementById('multiFiles').addEventListener('change', function(e) {
+            const box = document.getElementById('preview-box');
+            box.innerHTML = '';
+            if(this.files.length > 5) {
+                alert("Maksimal hanya boleh memilih 5 gambar!");
+                this.value = '';
+                return;
+            }
+            Array.from(this.files).forEach(file => {
+                const reader = new FileReader();
+                reader.onload = function(evt) {
+                    const img = document.createElement('img');
+                    img.src = evt.target.result;
+                    img.style.width = '45px';
+                    img.style.height = '45px';
+                    img.style.objectFit = 'cover';
+                    img.style.borderRadius = '4px';
+                    box.appendChild(img);
+                }
+                reader.readAsDataURL(file);
+            });
+        });
+
+        async function simpan() {
+            const btn = document.getElementById('btnSave');
+            btn.disabled = true; btn.innerText = "⏳ Mengunggah...";
+            const toB64 = f => !f ? "" : new MenuPromise((res) => {
+                const r = new FileReader(); r.readAsDataURL(f); r.onload = () => res(r.result);
+            });
+            // Diperbaiki sintaks Promise yang aman:
+            const safeToB64 = f => !f ? "" : new Promise((res) => {
+                const r = new FileReader(); r.readAsDataURL(f); r.onload = () => res(r.result);
+            });
+            const p = new URLSearchParams();
+            p.append('action', document.getElementById('edit-id').value ? 'update' : 'add');
+            p.append('rowId', document.getElementById('edit-id').value);
+            p.append('nama', document.getElementById('nama').value);
+            p.append('kelompok', document.getElementById('kelompok').value);
+            
+            let jenisVal = document.getElementById('jenis').value;
+            let deskVal = document.getElementById('desk').value;
+            const isReadyChecked = document.getElementById('isReady').checked;
+
+            if (isReadyChecked) {
+                deskVal = '[STATUS_READY] ' + deskVal;
+            }
+
+            p.append('jenis', jenisVal);
+            p.append('hargaAsli', document.getElementById('hargaA').value);
+            p.append('hargaPromo', document.getElementById('hargaP').value);
+            p.append('deskripsi', deskVal);
+            
+            const files = document.getElementById('multiFiles').files;
+            for(let k=1; k<=5; k++) {
+                p.append('old'+k, document.getElementById('o'+k).value);
+                const fileToUpload = files[k-1] || null;
+                p.append('img'+k, await safeToB64(fileToUpload));
+            }
+            await fetch(scriptURL, { method: 'POST', body: p });
+            location.reload();
+        }
+
+        async function hapusProduk() {
+            if(!confirm("Hapus produk?")) return;
+            const p = new URLSearchParams();
+            p.append('action', 'delete'); p.append('rowId', document.getElementById('edit-id').value);
+            await fetch(scriptURL, { method: 'POST', body: p });
+            location.reload();
+        }
+        muat();
+    </script>
+</body>
+</html>
